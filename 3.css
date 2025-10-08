@@ -1,0 +1,97 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #afefb3, #ACB6E5);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #191818;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.232);
+    }
+    to {
+        text-shadow: 2px 2px 20px rgba(255, 255, 255, 1);
+    }
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 120px;
+    height: 120px;
+    background: #5c5959;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+    background: #abecf6;
+}
+
+.cell.taken {
+    cursor: not-allowed;
+}
+
+.cell.X {
+    color: #e5affa;
+    text-shadow: 2px 2px 5px rgba(255, 75, 92, 0.5);
+}
+
+.cell.O {
+    color: #3cb371;
+    text-shadow: 2px 2px 5px rgba(60, 179, 113, 0.5);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: rgb(17, 41, 79);
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #67cbdf, #989898);
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #8a8686;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
